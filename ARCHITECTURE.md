@@ -37,14 +37,17 @@ Row Level Security (RLS) is enabled. The migration revokes table grants from `PU
 | `SUPABASE_URL` | Local server environment and Vercel Development, Preview, and Production | Base URL of the Supabase project |
 | `SUPABASE_PUBLISHABLE_KEY` | Local server environment and Vercel Development, Preview, and Production | Read the catalogue under the PostgreSQL `anon` role |
 | `OPENAI_API_KEY` | Local server environment, sensitive Vercel Preview and Production variable, and hosted Supabase Edge Function secret | Authenticate server-side OpenAI requests |
+| `CAMPAIGN_FUNCTION_TOKEN` | Local server environment, sensitive Vercel Preview and Production variable, and hosted Supabase Edge Function secret | Authenticate calls from the Next.js server to the campaign function |
 
 The catalogue uses Supabase. The health page sends a server-side `GET /v1/models` request to verify that OpenAI accepts the configured key for the models endpoint. The Supabase check reads up to one catalogue slug with the same client used on `/`. The checks have a five-second timeout per service. [Connection checks](lib/health.ts) · [Local environment template](.env.example)
 
-The planned `generate-campaign` Supabase Edge Function will own campaign generation and read `OPENAI_API_KEY` from its runtime secrets. It will take a business brief and shortlisted trend evidence, request a structured draft, validate the reward cap in code, and save the draft for merchant approval. Supabase currently lists zero deployed Edge Functions. The configured secrets are available to their respective runtimes after function deployment or, for Vercel environment changes, on a new deployment. [Edge Function secrets](https://supabase.com/docs/guides/functions/secrets) · [Vercel environment variables](https://vercel.com/docs/environment-variables)
+The browser submits the selected trend and business brief from `/campaign` to `POST /api/campaign`. Next.js forwards the request to the Supabase `generate-campaign` Edge Function. The function authenticates the app server, looks up the trend in the catalogue, and requests a structured draft from the OpenAI Responses API. Given a reward budget and unit cost, it computes the whole-number redemption cap using integer cents. The demo returns the draft to the browser for review. [Campaign page](app/campaign/page.tsx) · [API route](app/api/campaign/route.ts) · [Edge Function](supabase/functions/generate-campaign/index.ts)
+
+A service-role-only PostgreSQL function permits up to 30 generation attempts per hour across the demo. It updates a single row in `campaign_private.generation_limit`. Campaign briefs and drafts are passed through the request and response. [Edge Function secrets](https://supabase.com/docs/guides/functions/secrets) · [Vercel environment variables](https://vercel.com/docs/environment-variables)
 
 ## Proposed schema for campaign generation
 
-The following tables belong to the campaign workflow design. The applied migration currently contains only `public.trends`.
+The following tables describe the next stage of the workflow, including historical evidence and saved merchant approvals.
 
 | Table | Purpose |
 | --- | --- |

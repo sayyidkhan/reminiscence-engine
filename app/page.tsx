@@ -13,6 +13,7 @@ export default async function Home() {
         <p className="intro">
           Explore throwback themes for seasonal campaigns.
         </p>
+        <a className="brand" href="/campaign">Draft a campaign</a>
       </header>
 
       {result.status === "unconfigured" && (
@@ -40,6 +41,7 @@ export default async function Home() {
                     <p className="year">{trend.era_year}</p>
                     <h2>{trend.name}</h2>
                     <p>{trend.description}</p>
+                    <a href={"/campaign?trend=" + encodeURIComponent(trend.slug)}>Draft a campaign</a>
                   </li>
                 ))}
               </ul>
