@@ -1,0 +1,39 @@
+.page { width: min(50rem,calc(100% - 2rem)); padding: clamp(2.5rem,6vw,5rem) 0 4rem; }
+.heading { margin-bottom: 2rem; }
+.heading h1 { font: 500 clamp(2.8rem,6vw,5rem)/1 Georgia,serif; letter-spacing: -.06em; }
+.heading h1 span, .sources a { color: var(--blue); }
+.heading p { max-width: 56ch; color: var(--muted); line-height: 1.55; }
+.composer { padding: clamp(1rem,3vw,1.7rem); border: 1px solid var(--line); border-radius: .65rem; background: #fffdf8; }
+.turn { margin: 1.5rem 0; }
+.turn h2 { margin: 1rem 0 .5rem; font: 500 1.9rem/1.1 Georgia,serif; }
+.question { margin: 0; margin-left: auto; width: fit-content; max-width: 90%; border-radius: 1rem 1rem .2rem 1rem; padding: .75rem 1rem; background: #e5e8f2; color: var(--ink); white-space: pre-wrap; }
+.answer { white-space: pre-wrap; line-height: 1.6; }
+.turn, .composer { overflow-wrap: anywhere; }
+.sources { padding: .8rem 0; font-size: .9rem; border-top: 1px solid var(--line); }
+.sources summary { cursor: pointer; font-weight: 650; }
+.sources section { margin-top: .8rem; }
+.sources p, .note { color: var(--muted); line-height: 1.5; }
+
+.composer textarea, .composer select { font: inherit; border: 1px solid #a7afa8; border-radius: .3rem; padding: .75rem; width: 100%; background: white; color: var(--ink); }
+.composer textarea { margin-bottom: .5rem; border: 0; background: transparent; resize: vertical; padding: .5rem; }
+.controls, .suggestions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.controls button, .suggestions button, button.primary { padding: .55rem .9rem; min-height: 44px; cursor: pointer; border: 1px solid var(--line); background: #fffdf8; border-radius: .35rem; font: inherit; font-size: .87rem; }
+button.primary { background: var(--blue); color: white; border-color: var(--blue); font-weight: 650; }
+.turn > button { margin-top: .6rem; }
+.composer button:disabled { opacity: .55; cursor: default; }
+.note, .season { font-size: .83rem; }
+.season { margin-top: 1rem; }
+
+.preview { padding: 1rem; background: #f3f3eb; line-height: 1.5; }
+.preview dt { font-weight: 650; }
+.preview dd { margin: .2rem 0 .75rem; }
+.preview dd:last-child { margin-bottom: 0; }
+
+.controls { justify-content: flex-end; }
+.controls .primary { order: 1; border-radius: 2rem; padding-inline: 1.25rem; background: var(--blue); color: white; }
+.suggestions { margin-top: 1rem; }
+.suggestions button { text-align: left; border-radius: 1.5rem; }
+.suggestions button:hover, .controls button:not(.primary):hover { border-color: var(--blue); color: var(--blue); }
+.controls .primary:enabled:hover { background: var(--blue-dark); }
+.season summary { cursor: pointer; margin-bottom: .5rem; }
+.exampleLink { display: inline-flex; align-items: center; min-height: 44px; color: var(--blue); text-underline-offset: .2em; }

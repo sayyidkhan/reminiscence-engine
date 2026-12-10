@@ -1,3 +1,4 @@
+import { research } from "./trend-research";
 import snapshot from "./interest-history.json";
 
 type Series = { source: string; months: Record<string, number> };
@@ -51,5 +52,5 @@ export function evidenceFor(slug: string, through?: string, length = 3) {
   const period = window === 1 ? monthLabel(end) : monthLabel(monthOffset(end, 1 - window)) + " – " + monthLabel(end);
   const changeText = change === null ? "" : " (" + new Intl.NumberFormat("en-SG", { style: "percent", maximumFractionDigits: 1, signDisplay: "exceptZero" }).format(change) + " year over year)";
   const description = views === null ? "Incomplete pageview history for " + period : period + " · " + views.toLocaleString("en-SG") + " worldwide English Wikipedia pageviews" + changeText;
-  return { description, source: series.source };
+  return { description, source: series.source, local: research.get(slug)?.local };
 }

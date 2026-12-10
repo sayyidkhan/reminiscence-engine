@@ -2,7 +2,7 @@
   --ga-blue: #1943a1;
   background: linear-gradient(140deg, #fffdfa, #f5f6fa 71%, #f4f1e9);
   color: #151e29;
-  padding-block: clamp(3.2rem, 7vw, 7rem);
+  padding-block: clamp(2rem, 4vw, 4rem);
   font-family: Arial, sans-serif;
 }
 .ga-report {
@@ -18,14 +18,14 @@
   letter-spacing: .11em;
 }
 .ga-eyebrow { color: var(--ga-blue); }
-.ga-controls h2, .ga-fallback h2 {
+.ga-controls h1, .ga-fallback h1 {
   font-size: clamp(2.3rem, 4.3vw, 4.5rem);
   line-height: 1.01;
   letter-spacing: -.059em;
   margin: 0 0 clamp(1.35rem, 2.5vw, 2.7rem);
   max-width: 15ch;
 }
-.ga-controls h2 em { display: block; color: var(--ga-blue); font-weight: 500; font-family: Georgia, serif; }
+.ga-controls h1 em { display: block; color: var(--ga-blue); font-weight: 500; font-family: Georgia, serif; }
 .ga-display { min-width: 0; }
 .ga-chart {
   position: relative;
@@ -102,3 +102,12 @@
 .ga-source { margin: .8rem 0; font-size: .8rem; color: #425064; line-height: 1.5; }
 .ga-source a { color: var(--ga-blue); }
 .ga-scroll { max-height: 22rem; overflow: auto; }
+
+.ga-back { display: inline-block; margin-bottom: 2rem; color: var(--ga-blue); font-weight: 650; text-underline-offset: .2em; }
+
+.ga-local { border-top: 1px solid #c8cdd3; margin-top: 2.5rem; padding-top: 1.5rem; }
+.ga-local h2 { font: 500 1.65rem/1.15 Georgia, serif; margin: .4rem 0; }
+.ga-local .ga-eyebrow { margin: 0; }
+.ga-local p { max-width: 75ch; line-height: 1.5; }
+.ga-local a { color: var(--ga-blue); }
+.ga-local small { color: #485769; }

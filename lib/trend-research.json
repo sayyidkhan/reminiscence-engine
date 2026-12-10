@@ -1,0 +1,83 @@
+{
+  "bottle-flip-challenge": {
+    "article": "Bottle_flipping",
+    "start": "20150701",
+    "local": {
+      "year": 2017,
+      "kind": "Firsthand account",
+      "observation": "A parent writing in Singapore recalled children practising bottle flips before the spinner craze.",
+      "publisher": "Sassy Mama Singapore",
+      "url": "https://www.sassymamasg.com/fidget-spinners-trend-singapore/"
+    }
+  },
+  "mannequin-challenge": {
+    "article": "Mannequin_Challenge",
+    "start": "20150701",
+    "local": {
+      "year": 2016,
+      "kind": "Hashtag ranking",
+      "observation": "Twitter Singapore ranked #MannequinChallenge tenth among its hashtags of the year.",
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/tops-on-singapores-twitterfeed-2016-schooling-pokemon-go-and-dots"
+    }
+  },
+  "fidget-spinners": {
+    "article": "Fidget_spinner",
+    "start": "20150701",
+    "local": {
+      "year": 2017,
+      "kind": "Firsthand account",
+      "observation": "Local parents described their children's spinner habits, and one account identified Hako as a place teenagers bought them.",
+      "publisher": "Sassy Mama Singapore",
+      "url": "https://www.sassymamasg.com/fidget-spinners-trend-singapore/"
+    }
+  },
+  "hello-kitty": {
+    "article": "Hello_Kitty",
+    "start": "20150701",
+    "catalogue": {
+      "name": "Hello Kitty collectibles",
+      "era_year": 2000,
+      "description": "Run a stamp-collecting challenge with a different original design each week."
+    },
+    "local": {
+      "year": 2000,
+      "kind": "Promotion sales",
+      "observation": "McDonald’s sold 2.8 million toys during its Singapore wedding-themed Hello Kitty promotion. The figure counts toys across the promotion.",
+      "publisher": "National Library Board, Singapore",
+      "url": "https://www.nlb.gov.sg/main/article-detail?cmsuuid=d15396ab-1297-4c0b-b171-386635eac515"
+    }
+  },
+  "pokemon-go": {
+    "article": "Pokémon_Go",
+    "start": "20150701",
+    "catalogue": {
+      "name": "Pokémon Go",
+      "era_year": 2016,
+      "description": "Hide original collectible clues around the shop for a short scavenger hunt."
+    },
+    "local": {
+      "year": 2016,
+      "kind": "Search ranking",
+      "observation": "Pokémon Go ranked second in the Singapore Top Searches list in Google's Year in Search.",
+      "publisher": "Google Year in Search",
+      "url": "https://trends.withgoogle.com/year-in-search/2016/sg/"
+    }
+  },
+  "wordle": {
+    "article": "Wordle",
+    "start": "20220101",
+    "catalogue": {
+      "name": "Wordle",
+      "era_year": 2022,
+      "description": "Invite visitors to solve an original five-letter word puzzle that changes each trading day."
+    },
+    "local": {
+      "year": 2022,
+      "kind": "Search ranking",
+      "observation": "Wordle ranked first on Google's annual Trending Searches list for Singapore.",
+      "publisher": "Google Year in Search",
+      "url": "https://trends.withgoogle.com/year-in-search/2022/sg/"
+    }
+  }
+}

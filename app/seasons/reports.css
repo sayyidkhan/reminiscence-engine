@@ -1,8 +1,6 @@
-.season-page { width: min(72rem,calc(100% - 2rem)); padding: 0 0 4rem; color: #192024; }
-.season-page header, .season-page nav, .season-wordmark, .sr-title { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .8rem 1.2rem; }
-.season-page header { padding: 1rem 0; border-bottom: 1px solid #cacbc3; }
+.season-page { width: min(72rem,calc(100% - 2rem)); padding: clamp(2rem,4vw,4rem) 0 4rem; color: #192024; }
+.sr-title { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .8rem 1.2rem; }
 .season-page a { color: #2444a6; font-weight: 650; text-underline-offset: .18em; }
-.season-page a.season-wordmark { color: #192024; text-decoration: none; gap: .45rem; }
 .season-page h1 span { color: #2444a6; }
 .season-page h2, .season-page h3 { font: 500 clamp(1.65rem,3vw,2.5rem)/1.12 Georgia,serif; letter-spacing: -.04em; margin: .4rem 0; overflow-wrap: anywhere; }
 .season-page h3 { font-size: 1.65rem; }
@@ -33,4 +31,4 @@
 .sr-scroll td,.sr-scroll th { padding: .6rem; border-bottom: 1px solid #d4d5c9; }
 .sr-scroll th:first-child { text-align: left; white-space: nowrap; }
 .sr-next { padding: 1.4rem; background: #e8edf5; }
-@media(max-width:620px) { .sr-stats { grid-template-columns: repeat(2,minmax(0,1fr)); } .season-page header { font-size: .85rem; } }
+@media(max-width:620px) { .sr-stats { grid-template-columns: repeat(2,minmax(0,1fr)); } }

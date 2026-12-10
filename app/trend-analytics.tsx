@@ -1,12 +1,14 @@
 "use client";
 
-import type { ReportWindow } from "./interest-overview";
+import Link from "next/link";
 import { PageLink } from "./page-transition";
 import { useState } from "react";
 import { interestFor, interestSummary, monthLabel, monthOffset } from "../lib/interest";
+import { research } from "../lib/trend-research";
 import { trendExamples, type CatalogueTrend } from "../lib/trend-examples";
 import "./trend-analytics.css";
 
+type ReportWindow = { end: string; length: number };
 type History = NonNullable<ReturnType<typeof interestFor>>;
 const number = new Intl.NumberFormat("en-SG");
 const percent = new Intl.NumberFormat("en-SG", { style: "percent", maximumFractionDigits: 1, signDisplay: "exceptZero" });
@@ -46,7 +48,7 @@ function AnalyticsReport({ trend, history, trends, period }: { period?: ReportWi
     <div className="ga-report">
       <div className="ga-controls">
         <p className="ga-eyebrow">Trend analytics</p>
-        <h2 id="analytics-heading">Interest in <em>{trend.name}.</em></h2>
+        <h1 id="analytics-heading">Interest in <em>{trend.name}.</em></h1>
         <dl className="ga-facts">
           <div><dt>Peak month</dt><dd>{monthLabel(summary.peak[0])} · {number.format(summary.peak[1])} views</dd></div>
           {summary.quiet && <div><dt>Quietest month after peak</dt><dd>{monthLabel(summary.quiet[0])} · {number.format(summary.quiet[1])} views</dd></div>}
@@ -102,20 +104,28 @@ function AnalyticsReport({ trend, history, trends, period }: { period?: ReportWi
   );
 }
 
-export function TrendAnalytics({ selected, trends, period }: { period?: ReportWindow; selected?: CatalogueTrend; trends: CatalogueTrend[] }) {
+export function TrendAnalytics({ selected, trends, period, overviewHref }: { overviewHref: string; period?: ReportWindow; selected?: CatalogueTrend; trends: CatalogueTrend[] }) {
   const example = selected && trendExamples.get(selected.slug);
+  const topic = selected && research.get(selected.slug);
   const history = selected && interestFor(selected.slug);
   return (
     <section id="analytics" className="growth-analytics" aria-labelledby="analytics-heading">
       <div className="archive-shell" id="trend-analytics">
+        <Link className="ga-back" href={overviewHref}>← All trends</Link>
         {history && selected ? (
           <AnalyticsReport key={[selected.slug, period?.end, period?.length].join("/")} period={period} trend={selected} history={history} trends={trends} />
         ) : (
           <div className="ga-fallback">
-            <h2 id="analytics-heading">Trend analytics</h2>
+            <h1 id="analytics-heading">Trend analytics</h1>
             <p>{selected ? "Interest history is unavailable for " + selected.name + "." : "Choose an archive trend to explore its history."}</p>
           </div>
         )}
+        {topic && <section className="ga-local">
+          <p className="ga-eyebrow">Singapore · {topic.local.year}</p>
+          <h2>{topic.local.kind}</h2>
+          <p>{topic.local.observation} <a href={topic.local.url}>{topic.local.publisher}</a></p>
+          <small>The chart tracks worldwide readership of the {topic.article.replaceAll("_", " ")} article. This Singapore source documents the historical local context.</small>
+        </section>}
         {selected && (
           <aside className="ga-campaign" aria-label="Campaign idea">
             <div>

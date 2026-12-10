@@ -1,3 +1,5 @@
+import { exampleTrends } from "./trend-examples";
+import { researchedTrends } from "./trend-research";
 import { createCatalogueClient } from "./supabase";
 
 export async function readTrends() {
@@ -22,4 +24,14 @@ export async function readTrends() {
   }
 
   return { status: "unavailable" } as const;
+}
+
+export async function readCatalogue() {
+  const result = await readTrends();
+  const connected = result.status === "connected";
+  const catalogue = connected ? result.trends : exampleTrends;
+  const listed = new Set(catalogue.map(trend => trend.slug));
+  const trends = [...catalogue, ...researchedTrends.filter(trend => !listed.has(trend.slug))]
+    .sort((a, b) => a.era_year - b.era_year || a.slug.localeCompare(b.slug));
+  return { trends, connected, generationSlugs: connected ? Array.from(listed) : [] };
 }

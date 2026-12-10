@@ -1,10 +1,11 @@
+import type { LocalEvidence } from "./trend-research";
 import type { CampaignDraft } from "../supabase/functions/_shared/campaign";
 
 export type BusinessBrief = { business: string; audience: string; brief: string; budget: string; unitCost: string };
 export type TradingDay = { visits: number; participants: number; rewards: number; salesCents: number; extraCostCents: number };
 export type Season = {
   id: string; trendSlug: string; trendName: string; brief: BusinessBrief; draft: CampaignDraft;
-  evidence?: { description: string; source: string };
+  evidence?: { description: string; source: string; local?: LocalEvidence };
   start: string; end: string; budgetCents: number; unitCents: number; margin: number;
   baselineVisits: number; baselineSalesCents: number; days: Record<string, TradingDay>;
 };

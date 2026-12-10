@@ -12,8 +12,8 @@ type Trend = { slug: string; name: string; era_year: number; description: string
 type Review = { trend: Trend; brief: BusinessBrief; draft: CampaignDraft; source: string; evidence?: ReturnType<typeof evidenceFor> };
 const blank = { business: "", audience: "", brief: "", budget: "", unitCost: "" };
 
-export function CampaignForm({ trends, selectedTrend, canGenerate, repeatId, through, months }: {
-  trends: Trend[]; selectedTrend?: string; canGenerate: boolean; repeatId?: string; through?: string; months?: number;
+export function CampaignForm({ trends, selectedTrend, generationSlugs, repeatId, through, months }: {
+  trends: Trend[]; selectedTrend?: string; generationSlugs: string[]; repeatId?: string; through?: string; months?: number;
 }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -21,6 +21,8 @@ export function CampaignForm({ trends, selectedTrend, canGenerate, repeatId, thr
   const [previous, setPrevious] = useState<Season>();
   const [slug, setSlug] = useState(trends.find(t => t.slug === selectedTrend)?.slug ?? "");
   const evidence = evidenceFor(slug, through, months);
+  const local = evidence?.local;
+  const localNote = local ? `Singapore, ${local.year} · ${local.kind}. ${local.observation}` : "";
   const profile = previous?.brief ?? blank;
   const [loading, setLoading] = useState(!!repeatId);
   useEffect(() => {
@@ -67,7 +69,7 @@ export function CampaignForm({ trends, selectedTrend, canGenerate, repeatId, thr
     setBusy(true);
     try {
       const response = await fetch("/api/campaign", { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ trendSlug: trend.slug, brief: [brief.business, brief.audience, brief.brief, evidence?.description].filter(Boolean).join("\n"), budget: brief.budget, unitCost: brief.unitCost }) });
+        body: JSON.stringify({ trendSlug: trend.slug, brief: [brief.business, brief.audience, brief.brief, evidence?.description, localNote].filter(Boolean).join("\n"), budget: brief.budget, unitCost: brief.unitCost }) });
       const data = await response.json();
       if (!response.ok || !isCampaignDraft(data.draft)) { setError(data.error ?? "Could not generate this draft. Try again or use the template."); return; }
       setReview({ evidence, brief, trend, draft: data.draft, source: "AI draft" });
@@ -82,18 +84,19 @@ export function CampaignForm({ trends, selectedTrend, canGenerate, repeatId, thr
           <label>Business<input name="business" required maxLength={120} defaultValue={profile.business} placeholder="Tiong Bahru café" /></label>
           <label>Target audience<input name="audience" required maxLength={120} defaultValue={profile.audience} placeholder="Students on school holidays" /></label>
         </div>
-        <label>Campaign objective<textarea name="brief" rows={2} required minLength={10} maxLength={briefLimit - 243 - (evidence?.description.length ?? 0)} defaultValue={profile.brief} placeholder="Bring more students in during quiet weekday afternoons." /></label>
+        <label>Campaign objective<textarea name="brief" rows={2} required minLength={10} maxLength={briefLimit - 244 - (evidence?.description.length ?? 0) - localNote.length} defaultValue={profile.brief} placeholder="Bring more students in during quiet weekday afternoons." /></label>
         <label>Trend<select name="trendSlug" required value={slug} onChange={e => setSlug(e.target.value)}>
           <option value="" disabled>Select a trend</option>{trends.map(t => <option key={t.slug} value={t.slug}>{t.name} ({t.era_year})</option>)}
         </select></label>
         {evidence && <p className={styles.hint}>{evidence.description}. <a href={evidence.source}>View source</a></p>}
+        {local && <p className={styles.hint}>{localNote} <a href={local.url}>{local.publisher}</a></p>}
         <div className={styles.amounts}>
           <label>Reward budget (S$)<input name="budget" type="number" min="0" max="9999999.99" step=".01" defaultValue={profile.budget} /></label>
           <label>Cost per reward (S$)<input name="unitCost" type="number" min=".01" max="9999999.99" step=".01" defaultValue={profile.unitCost} /></label>
         </div>
         <p className={styles.hint}>Enter both reward amounts now or set them before launch.</p>
         <div className={styles.actions}><button type="submit" value="template">{previous?.trendSlug === slug ? "Use previous season plan" : "Use campaign template"}</button>
-          {canGenerate && <button type="submit" value="ai">{busy ? "Drafting…" : "Generate AI draft"}</button>}</div>
+          {generationSlugs.includes(slug) && <button type="submit" value="ai">{busy ? "Drafting…" : "Generate AI draft"}</button>}</div>
       </fieldset>
     </form>
     {error && <p role="alert" className="notice">{error}</p>}

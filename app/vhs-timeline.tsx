@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent, PointerEvent } from "react";
 import { trendExamples } from "../lib/trend-examples";
@@ -36,6 +38,7 @@ function Sleeve({ trend, spine }: { trend: CatalogueTrend; spine: boolean }) {
 }
 
 export function VhsTimeline({ trends, selectedSlug, onSelect, source, search, onSearch }: Props) {
+  const router = useRouter();
   const [lastPosition, setLastPosition] = useState(0);
   const selectedCover = useRef<HTMLButtonElement>(null);
   const touchStart = useRef<number | null>(null);
@@ -45,6 +48,7 @@ export function VhsTimeline({ trends, selectedSlug, onSelect, source, search, on
   const active = trends[selectedIndex];
   const center = count ? lastPosition + selectedIndex - wraps(lastPosition, count) : 0;
   const wing = count > 1 ? wingSize : 0;
+  const reportHref = active && "/analytics/" + encodeURIComponent(active.slug);
   const years = [...new Set(trends.map(trend => trend.era_year))];
 
   function selectPosition(position: number) {
@@ -75,7 +79,7 @@ export function VhsTimeline({ trends, selectedSlug, onSelect, source, search, on
   return (
     <section className="vhs-timeline" id="timeline" aria-labelledby="archive-title">
       <div className="vhs-intro archive-shell">
-        <h2 id="archive-title">The nostalgia archive<span>.</span></h2>
+        <h1 id="archive-title">The nostalgia archive<span>.</span></h1>
         <label className="vhs-search">
           <span>Search the archive</span>
           <input type="search" placeholder="Trend or year" value={search} onChange={event => onSearch(event.target.value)} />
@@ -109,7 +113,7 @@ export function VhsTimeline({ trends, selectedSlug, onSelect, source, search, on
                   onClick={() => {
                     if (Date.now() - draggedAt.current < 350) return;
                     if (depth) selectPosition(position);
-                    else document.getElementById("analytics")?.scrollIntoView({ block: "start" });
+                    else router.push(reportHref);
                   }}>
                   <Sleeve trend={trend} spine={depth !== 0} />
                 </button>
@@ -121,7 +125,7 @@ export function VhsTimeline({ trends, selectedSlug, onSelect, source, search, on
             <div aria-live="polite" aria-atomic="true" className="vhs-selected">
               <p className="vhs-era">{active.era_year} <span>/</span> TREND ARCHIVE</p>
               <h2 key={active.slug}>{active.name}</h2>
-              <a href="#analytics">Explore trend <span aria-hidden="true">↘</span></a>
+              <Link href={reportHref}>Explore trend <span aria-hidden="true">↗</span></Link>
             </div>
             <button className="vhs-arrow" type="button" disabled={count < 2} onClick={() => selectPosition(center + 1)} aria-label="Next trend">→</button>
           </div>

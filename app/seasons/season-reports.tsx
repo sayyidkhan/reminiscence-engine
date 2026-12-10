@@ -71,6 +71,7 @@ function Report({ season, reload }: { season: Season; reload: () => Promise<void
     </details>
     <details className="sr-details"><summary>Approved season plan</summary><dl>
       {season.evidence && <div><dt>Trend evidence at launch</dt><dd>{season.evidence.description}. <a href={season.evidence.source}>Wikimedia source</a></dd></div>}
+      {season.evidence?.local && <div><dt>Singapore evidence at launch · {season.evidence.local.year}</dt><dd>{season.evidence.local.observation} <a href={season.evidence.local.url}>{season.evidence.local.publisher}</a></dd></div>}
       <dt>Business objective</dt><dd>{season.brief.brief}</dd><dt>Audience</dt><dd>{season.brief.audience}</dd>
       {Object.entries(campaignFields).filter(([k]) => k !== "title").map(([field,label]) => <div key={field}><dt>{label}</dt><dd>{season.draft[field as keyof typeof campaignFields]}</dd></div>)}
       <dt>Reward budget</dt><dd>{currency(season.budgetCents)} · Up to {cap} rewards</dd>
@@ -97,7 +98,7 @@ export function SeasonReports({ initialId }: { initialId?: string }) {
   useEffect(() => { void reload().catch(() => setFailed(true)); }, []);
   if (failed) return <p role="alert">Browser storage is unavailable. <button onClick={() => void reload().catch(() => setFailed(true))}>Retry</button></p>;
   if (!seasons) return <p role="status">Loading season reports…</p>;
-  if (!seasons.length) return <section className="sr-panel"><h2>Your first season</h2><p>Choose a trend, approve its challenge and set your baseline to start measuring results.</p><PageLink href="/campaign">Plan a season ↗</PageLink></section>;
+  if (!seasons.length) return <section className="sr-panel"><h2>Your first campaign</h2><p>After you approve a campaign, it appears here. You can then record visits and sales for each day you run it.</p><PageLink href="/assistant">Plan my first campaign →</PageLink></section>;
   const season = seasons.find(s => s.id === id) ?? seasons[0];
   return <><label className="sr-select">Season<select value={season.id} onChange={e => { setId(e.target.value); window.history.replaceState(null, "", "?id=" + encodeURIComponent(e.target.value)); }}>
     {seasons.map(s => <option key={s.id} value={s.id}>{s.draft.title} · {s.start} · {s.brief.business}</option>)}</select></label>

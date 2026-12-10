@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { PageTransition } from "./page-transition";
+import { SiteHeader } from "./site-header";
 import "./globals.css";
+import "./archive.css";
 
 export const metadata: Metadata = {
   title: "Reminiscence Engine",
@@ -12,7 +14,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
-      <body><PageTransition>{children}</PageTransition></body>
+      <body><PageTransition><div className="archive-page" id="top"><SiteHeader />{children}</div></PageTransition></body>
     </html>
   );
 }

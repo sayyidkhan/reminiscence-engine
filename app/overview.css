@@ -40,3 +40,8 @@
 .ov-strip { height: 32px; display: inline-flex; gap: 2px; align-items: end; }
 .ov-strip i { width: 5px; background: #5c779e; }
 @media(max-width:650px) { .ov-history { display: none; } }
+
+.ov-evidence { margin-top: 1rem; font-size: .9rem; }
+.ov-evidence summary { cursor: pointer; font-weight: 650; }
+.ov-evidence p { max-width: 78ch; line-height: 1.5; }
+.ov-evidence a { color: var(--blue); }

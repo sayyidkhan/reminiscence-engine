@@ -107,13 +107,13 @@
   transition: opacity 420ms ease-out, visibility 0s 420ms;
 }
 .page-entry-content { visibility: visible; }
-.page-entry:is([data-covered="true"], :has([data-page-pending])) > .page-entry-screen {
+.page-entry[data-covered="true"] > .page-entry-screen {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
   transition: opacity 220ms ease-in-out, visibility 0s;
 }
-.page-entry:is([data-covered="true"], :has([data-page-pending])) > .page-entry-content {
+.page-entry[data-covered="true"] > .page-entry-content {
   visibility: hidden;
   transition: visibility 0s 240ms;
 }

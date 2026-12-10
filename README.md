@@ -6,13 +6,18 @@ Reminiscence Engine helps merchants choose a nostalgic trend, launch an in-store
 
 ## Try a season
 
-1. In **Nostalgia overview**, select a reporting window and rank trends by pageviews or year-over-year change. Select **Bottle Flip Challenge** to inspect its monthly history and source.
-2. Select **Draft a campaign**. Enter your business, audience and objective. A café might aim to bring students in during quiet weekday afternoons. A reward budget of **S$120** at **S$3** per reward covers **40 redemptions**.
-3. Choose **Use campaign template** or, with the backend configured, **Generate AI draft**. Edit the challenge, reward, rules and promotional copy. Set the season dates, usual daily visits and sales, and gross margin before campaign costs.
-4. **Approve and launch season** saves the approved plan and opens its report. The merchant runs the promotion in-store. The approved copy remains available in the report.
-5. Record each trading day's visits, participants, redemptions, sales and other campaign costs. Correct an entry by selecting the same date. The report compares logged days with the daily baseline and suggests what to test next.
+1. Open **Chat** and tell the assistant what’s on your mind, or tap a suggested message to start a conversation. To see a complete plan immediately, open the café example instead.
+2. Review the suggested activity and reward. Ask for changes or select **Review campaign draft**. **Edit campaign details** lets you change the plan.
+3. Select **Set up this campaign** when you are ready to enter dates, reward costs and typical daily trading figures. **Approve and launch campaign** opens the daily report.
+4. Open **My campaigns** to record your results. **Analytics** is available separately for comparing historical interest or browsing the visual archive.
 
 Approved seasons and daily entries live in IndexedDB in the current browser profile. Clearing site data removes them. The template workflow works without credentials. AI drafts use the server-side generation service.
+
+## Ask the campaign assistant
+
+From the landing page, choose **Chat** to open the campaign assistant. You can start with a question or a rough idea and add details as you go. For example, ask for a weekday café campaign for students with S$120 for rewards at S$3 each. The assistant can compare recent trend windows, inspect the underlying worldwide and Singapore sources, calculate the redemption cap, and read an optional season summary selected from this browser. Open **Research and sources** to inspect what it used. Follow up to refine the idea or choose **Review campaign draft** to edit it and set a trading baseline.
+
+The TypeScript OpenAI Agents SDK runs on the Next.js server using `OPENAI_API_KEY`. The assistant supports the researched catalogue as well as connected catalogue records with evidence. The request includes the last four exchanges and only the selected season's aggregate figures. Conversation state lives in the open page. Assistant runs use `store: false` and disable SDK tracing. Each request allows up to five model turns within 80 seconds. The assistant allows 30 runs per rolling hour per server process, independently of the Supabase campaign generator's shared quota. For multi-instance deployments this limit applies separately to each instance.
 
 ## Run locally
 
@@ -23,7 +28,7 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). The sample catalogue and historical charts work without credentials. You can search by name or year, compare two trends, and inspect the underlying monthly values.
+Open [localhost:3000](http://localhost:3000). The bundled catalogue, source records and historical charts work without credentials. You can search by name or year, compare two trends, and inspect the underlying monthly values.
 
 ### Enable campaign generation
 
@@ -56,8 +61,9 @@ Open the [local health page](http://localhost:3000/health) to check catalogue ac
 
 ## How it works
 
-- **Catalogue.** Next.js reads the three seeded trends from Supabase Postgres using a publishable key and a read-only row-level security policy. If the catalogue is unavailable, the home page shows the bundled examples. The template workflow also supports the bundled catalogue.
-- **Interest history.** The charts use worldwide monthly user pageviews for each trend’s English Wikipedia article. The overview compares complete 1-, 3-, 6- or 12-month windows with the same months a year earlier. Volume totals include complete current windows. Growth requires comparable observations and a positive prior total. Gaps indicate missing observations. Each chart links to its Wikimedia source.
+- **Catalogue.** The archive combines Supabase catalogue records with three researched Singapore cases covering Hello Kitty collectibles, Pokémon Go, and Wordle. The app deduplicates by slug. Templates work for all six bundled trends. AI drafting requires a trend to exist in the connected database.
+- **Singapore evidence.** Each of the six trend reports includes a dated observation and a publisher link. Google Year in Search provides historical rankings, NLB documents toy sales for a specific promotion, and local reporting provides context on the original three challenges. Campaign plans retain the evidence that was available when approved. Merchant performance comes from the merchant's own trading entries.
+- **Interest history.** The charts use worldwide monthly user pageviews for each trend’s English Wikipedia article. The overview compares complete 1-, 3-, 6- or 12-month windows with the same months a year earlier. Volume totals include complete current windows. Growth requires comparable observations and a positive prior total. Gaps indicate missing observations. Each chart links to its Wikimedia source. Analytics offers a CSV download at `/analytics/data.csv` with one row per observed article-month, including series dimensions and a source URL. The query manifest is in [trend-research.json](lib/trend-research.json). Wordle starts in January 2022 to focus the series on the word game. The Hello Kitty series tracks the character and starts in 2015, after the historical Singapore promotion.
 - **Campaign drafts.** The browser sends the brief to `POST /api/campaign`. Next.js calls the Supabase Edge Function, which looks up the trend and sends its catalogue description, the brief, and the calculated reward cap to the OpenAI Responses API. Postgres limits the demo to **30 generation attempts per clock hour** across all visitors.
 
 ## Development and deployment
