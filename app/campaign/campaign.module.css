@@ -1,0 +1,79 @@
+.brandLink { display: inline-flex; align-items: center; gap: .5rem; }
+
+.page {
+  max-width: 48rem;
+}
+
+.form, .draft {
+  padding: clamp(1.25rem, 4vw, 2rem);
+  background: #fffdf8;
+  border: 1px solid #d6dacf;
+  border-radius: 0.75rem;
+}
+
+.form fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.form label {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 650;
+}
+
+.form :is(input, textarea, select, button) {
+  font: inherit;
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.4rem;
+}
+
+.form :is(input, textarea, select) {
+  min-width: 0;
+  border: 1px solid #87978d;
+  background: #fffdf8;
+  color: #242924;
+  font-weight: 400;
+}
+
+.form button {
+  justify-self: start;
+  border: 1px solid #365848;
+  background: #365848;
+  color: #fffdf8;
+  cursor: pointer;
+}
+
+.amounts, .draft dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+}
+
+.hint {
+  color: #4f584f;
+  margin: 0;
+}
+
+.draft {
+  margin-top: 1.25rem;
+}
+
+.draft h2 {
+  font: 500 clamp(1.75rem, 5vw, 3rem) / 1.1 Georgia, serif;
+  margin: 0;
+}
+
+.draft dt {
+  font-weight: 650;
+  margin-bottom: 0.35rem;
+}
+
+.draft dd {
+  margin: 0;
+  line-height: 1.55;
+}

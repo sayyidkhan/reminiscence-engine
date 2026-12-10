@@ -1,0 +1,128 @@
+.canopy-loading {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: #160f1a;
+  color: #fff6e6;
+}
+
+.canopy-loading-scene,
+.canopy-loading-petals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.canopy-loading-scene {
+  z-index: -2;
+  background:
+    radial-gradient(ellipse at 50% 55%, rgb(17 8 20 / .35), transparent 41%),
+    url("/canopy-night.webp") center / cover no-repeat,
+    radial-gradient(ellipse at 10% 0%, #7b487a 0, transparent 42%),
+    radial-gradient(ellipse at 100% 4%, #573455 0, #160f1a 76%);
+  animation: canopy-approach 16s ease-out both;
+}
+
+.canopy-loading-petals { z-index: -1; }
+
+.canopy-loading-petals i {
+  position: absolute;
+  width: var(--size);
+  height: calc(var(--size) * 1.7);
+  background: #eb9ab5;
+  border-radius: 70% 18% 70% 23%;
+  box-shadow: 0 0 6px rgb(250 145 169 / .25);
+  animation: canopy-petal ease-in-out infinite;
+}
+
+.canopy-loading-petals i:nth-child(3n) { background: #b390dd; }
+.canopy-loading-petals i:nth-child(4n) { background: #facda7; filter: blur(1px); }
+
+.canopy-loading-caption {
+  width: min(90%, 54rem);
+  text-align: center;
+  padding: 1rem;
+  text-shadow: 0 2px 24px #190a1c, 0 1px 5px rgb(18 9 22 / .8);
+}
+
+.canopy-loading-caption p {
+  margin: 0;
+  color: inherit;
+  font: 400 clamp(2.7rem, 7vw, 6.2rem)/.98 Georgia, "Times New Roman", serif;
+  letter-spacing: -.065em;
+  text-wrap: balance;
+}
+
+.canopy-loading-track {
+  position: relative;
+  display: block;
+  width: 3.5rem;
+  height: 2px;
+  margin: 1.7rem auto 0;
+  overflow: hidden;
+  background: rgb(255 244 226 / .35);
+}
+
+.canopy-loading-track::after {
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  content: "";
+  background: #fff0de;
+  animation: canopy-loading-sweep 1.7s ease-in-out infinite alternate;
+}
+
+@keyframes canopy-approach {
+  from { transform: scale(1); }
+  to { transform: scale(1.09); }
+}
+
+@keyframes canopy-petal {
+  0% { opacity: 0; transform: translate3d(0, -5vh, 0) rotate(-30deg); }
+  20%, 75% { opacity: .8; }
+  100% { opacity: 0; transform: translate3d(var(--drift), 15vh, 0) rotate(145deg); }
+}
+
+@keyframes canopy-loading-sweep {
+  to { transform: translateX(150%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .canopy-loading-scene, .canopy-loading-petals i, .canopy-loading-track::after { animation: none; }
+  .canopy-loading-petals i { opacity: .4; }
+}
+
+/* One canopy stays mounted across route changes so it can dissolve in both directions. */
+.page-entry-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 420ms ease-out, visibility 0s 420ms;
+}
+.page-entry-content { visibility: visible; }
+.page-entry:is([data-covered="true"], :has([data-page-pending])) > .page-entry-screen {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 220ms ease-in-out, visibility 0s;
+}
+.page-entry:is([data-covered="true"], :has([data-page-pending])) > .page-entry-content {
+  visibility: hidden;
+  transition: visibility 0s 240ms;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.archive-page) { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-entry > .page-entry-screen, .page-entry > .page-entry-content {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+}

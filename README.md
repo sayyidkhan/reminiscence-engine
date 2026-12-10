@@ -18,7 +18,7 @@ The local start applies the migration to a fresh database. If you already have t
 
 ## Connection health
 
-Open [`/health`](http://localhost:3000/health) to check OpenAI API access and read access to the Supabase catalogue. Use **Check again** to run both checks again. Set `OPENAI_API_KEY` in your local server environment or Vercel project settings to enable the OpenAI check. It lists models without running inference.
+Open [`/health`](http://localhost:3000/health) to check OpenAI API access and read access to the Supabase catalogue. Use **Refresh checks** to run both checks again. Each service shows up to 18 results from the current browser tab. Set `OPENAI_API_KEY` in your local server environment or Vercel project settings to enable the OpenAI check. It lists models without running inference.
 
 ## Vercel preview
 
@@ -27,3 +27,9 @@ Open [`/health`](http://localhost:3000/health) to check OpenAI API access and re
 3. Open the Vercel preview and confirm the same three catalogue entries appear. Check the deployment logs if the page reports a database error.
 
 The app uses only the publishable key. The database grants visitors SELECT through Row Level Security, and the migration inserts the demo entries with database-owner access.
+
+## Trend discovery
+
+On the home page, search the archive by name or year, explore monthly interest, compare two trends, and carry the selected trend into a campaign draft. The chart uses worldwide user pageviews for the English Wikipedia articles. Its year-over-year figure compares the latest month with the same month one year earlier. Missing months appear as gaps.
+
+The app serves a checked-in snapshot so discovery works without a runtime analytics key. To refresh all three histories through the last completed UTC month, run `python3 scripts/refresh-interest.py` and include the updated `lib/interest-history.json` in the next build. Each series includes its public Wikimedia API source URL.

@@ -5,7 +5,7 @@
 | Link to your app | https://reminiscence-engine.vercel.app/ |
 | GitHub repo | https://github.com/sayyidkhan/reminiscence-engine |
 
-**Checkbox** — “I built this during Builder Day.” Confirm this when submitting.
+**Published entry** — [Reminiscence Engine on Builder Day](https://supabase.com/builderday/city/singapore/p/reminiscence-engine)
 
 ## Verification
 
