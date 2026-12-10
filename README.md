@@ -16,6 +16,10 @@ Set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in `.env.local` using the API 
 
 The local start applies the migration to a fresh database. If you already have this local stack running and started it before the migration existed, apply the pending migration with `supabase migration up --local`.
 
+## Connection health
+
+Open [`/health`](http://localhost:3000/health) to check OpenAI API access and read access to the Supabase catalogue. Use **Check again** to run both checks again. Set `OPENAI_API_KEY` in your local server environment or Vercel project settings to enable the OpenAI check. It lists models without running inference.
+
 ## Vercel preview
 
 1. Link the repo to the intended hosted Supabase project with `supabase link --project-ref <project-ref>`. Review the pending migration with `supabase db push --dry-run`, then apply it with `supabase db push`.

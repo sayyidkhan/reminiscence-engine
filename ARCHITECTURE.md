@@ -1,0 +1,69 @@
+# Reminiscence Engine architecture
+
+Reminiscence Engine uses Next.js on Vercel and PostgreSQL on Supabase. The live hackathon scaffold serves a public, read-only catalogue of three illustrative trends without merchant sign-in. The planned campaign workflow uses historical trend evidence to suggest a theme, challenge, reward, and season for a merchant to approve. [Live app](https://reminiscence-engine.vercel.app/) · [Product requirements](docs/PRD.md) · [Product concept](docs/concept.md)
+
+## Vercel and GitHub
+
+- Vercel builds the Next.js App Router app from the repository root using the Node.js 24 runtime. The project is linked to the GitHub repository. The deployed scaffold came from `codex/supabase-vercel-scaffold`. Vercel assigned the first deployment to Production and gave it the stable URL above. [Vercel project](https://vercel.com/sayyidkhans-projects/reminiscence-engine) · [GitHub branch](https://github.com/sayyidkhan/reminiscence-engine/tree/codex/supabase-vercel-scaffold)
+- The app renders `/` dynamically on the server. The catalogue request uses the Supabase Data API through `@supabase/supabase-js`, with caching disabled. It selects four fields, sorts by era year and slug, and returns up to 30 entries. [Catalogue page](app/page.tsx) · [Catalogue query](lib/trends.ts)
+- The dynamic `/health` page checks Supabase and OpenAI in parallel and displays status and latency. [Production health page](https://reminiscence-engine.vercel.app/health) · [Health page source](app/health/page.tsx) · [Connection checks](lib/health.ts)
+
+### Live request path
+
+```mermaid
+flowchart LR
+    A[Browser] --> B[Next.js catalogue on Vercel]
+    B -->|Server-side read with publishable key| C[Supabase Data API]
+    C -->|anon SELECT policy| D[(PostgreSQL public.trends)]
+```
+
+## Supabase and the current schema
+
+The hosted project is `reminiscence-engine` in Singapore (`ap-southeast-1`). PostgreSQL is the source of truth for the catalogue. The checked-in migration version `20261210113650` matches the hosted migration history. It creates `public.trends`, sets access policies, and inserts the three demo themes. [Supabase project](https://supabase.com/dashboard/project/xqqbsdbwhkexazgtnzod) · [Catalogue migration](supabase/migrations/20261210113650_create_trend_catalogue.sql)
+
+| Column | PostgreSQL type | Constraints and purpose |
+| --- | --- | --- |
+| `slug` | `text` | Primary key and stable catalogue identifier |
+| `name` | `text` | Required display name |
+| `era_year` | `smallint` | Required, from 1900 through 2100 inclusive. Represents the illustrative era. |
+| `description` | `text` | Required description of the theme or activity |
+
+Row Level Security (RLS) is enabled. The migration revokes table grants from `PUBLIC`, `anon`, and `authenticated`, then grants `SELECT` to `anon`. The `Visitors can read catalogue trends` policy lets that role read every row. The app's publishable key uses this anonymous access, which permits reads and denies inserts, updates, and deletes. The migration seeds data with database-owner access. [Supabase Table Editor](https://supabase.com/dashboard/project/xqqbsdbwhkexazgtnzod/editor/17662?schema=public)
+
+## OpenAI and environment variables
+
+| Variable | Where it is configured | Purpose |
+| --- | --- | --- |
+| `SUPABASE_URL` | Local server environment and Vercel Development, Preview, and Production | Base URL of the Supabase project |
+| `SUPABASE_PUBLISHABLE_KEY` | Local server environment and Vercel Development, Preview, and Production | Read the catalogue under the PostgreSQL `anon` role |
+| `OPENAI_API_KEY` | Local server environment, sensitive Vercel Preview and Production variable, and hosted Supabase Edge Function secret | Authenticate server-side OpenAI requests |
+
+The catalogue uses Supabase. The health page sends a server-side `GET /v1/models` request to verify that OpenAI accepts the configured key for the models endpoint. The Supabase check reads up to one catalogue slug with the same client used on `/`. The checks have a five-second timeout per service. [Connection checks](lib/health.ts) · [Local environment template](.env.example)
+
+The planned `generate-campaign` Supabase Edge Function will own campaign generation and read `OPENAI_API_KEY` from its runtime secrets. It will take a business brief and shortlisted trend evidence, request a structured draft, validate the reward cap in code, and save the draft for merchant approval. Supabase currently lists zero deployed Edge Functions. The configured secrets are available to their respective runtimes after function deployment or, for Vercel environment changes, on a new deployment. [Edge Function secrets](https://supabase.com/docs/guides/functions/secrets) · [Vercel environment variables](https://vercel.com/docs/environment-variables)
+
+## Proposed schema for campaign generation
+
+The following tables belong to the campaign workflow design. The applied migration currently contains only `public.trends`.
+
+| Table | Purpose |
+| --- | --- |
+| `trend_series` | Ties a trend to an evidence source and records geography, unit, and query window |
+| `trend_observations` | Stores values by `(series_id, period_start)` so imports can upsert without duplicating periods |
+| `businesses` | Stores merchant profiles |
+| `campaign_briefs` | Captures the audience, objective, campaign duration, and budget for a business |
+| `campaigns` | Stores the selected trend, evidence snapshot, draft, reward cap, and approval state |
+
+Postgres will rank trends from the observations before the Edge Function generates a draft. Wikimedia pageviews provide historical attention, Singapore Google Trends exports provide local relative interest, and SingStat is a potential source of industry context. The proposed series metadata preserves those differences when presenting evidence. [Data strategy](docs/PRD.md#8-data-strategy)
+
+## Verify the setup
+
+1. Open the [live Vercel app](https://reminiscence-engine.vercel.app/) and confirm it displays **Connected to Supabase** and three demo trends.
+2. Open the [Supabase SQL Editor](https://supabase.com/dashboard/project/xqqbsdbwhkexazgtnzod/sql/new) and run the query below. The seed migration adds Bottle Flip Challenge, Mannequin Challenge, and Fidget Spinners.
+3. Open `/health` to see both connection results. For local development, use Node.js 24, set the server environment variables, and run `npm ci` followed by `npm run dev`. [Production health page](https://reminiscence-engine.vercel.app/health) · [Local setup](README.md#run-locally)
+
+```sql
+select slug, name, era_year, description
+from public.trends
+order by era_year, slug;
+```

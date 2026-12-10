@@ -34,19 +34,19 @@ h1 {
   letter-spacing: -0.045em;
 }
 
-.intro, .sample, .trends li > p:last-child {
+.intro, .sample, :is(.trends, .health-checks) li > p:last-child {
   color: #4f584f;
   line-height: 1.55;
 }
 
-.notice, .trends li {
+.notice, :is(.trends, .health-checks) li {
   border: 1px solid #d6dacf;
   border-radius: 0.75rem;
   background: #fffdf8;
   padding: 1.25rem;
 }
 
-.trends {
+.trends, .health-checks {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   gap: 1rem;
@@ -54,11 +54,40 @@ h1 {
   list-style: none;
 }
 
-.trends h2 {
+:is(.trends, .health-checks) h2 {
   font: 500 1.6rem / 1.15 Georgia, serif;
   margin: 0.5rem 0;
 }
 
-.trends p {
+:is(.trends, .health-checks) p {
   margin: 0;
+}
+
+.health-checks .health-status {
+  margin-bottom: 0.5rem;
+  color: #4f584f;
+  font-weight: 650;
+}
+
+.health-status[data-status="healthy"] {
+  color: #365848;
+}
+
+.health-status[data-status="unavailable"] {
+  color: #963c30;
+}
+
+.health-latency {
+  color: #4f584f;
+  font-weight: 400;
+}
+
+.health-refresh {
+  border: 1px solid #365848;
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.9rem;
+  background: #365848;
+  color: #fffdf8;
+  font: inherit;
+  cursor: pointer;
 }
