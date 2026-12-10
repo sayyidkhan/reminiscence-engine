@@ -1,6 +1,6 @@
 # Reminiscence Engine architecture
 
-Reminiscence Engine uses Next.js on Vercel and PostgreSQL on Supabase. The live hackathon scaffold serves a public, read-only catalogue of three illustrative trends without merchant sign-in. The planned campaign workflow uses historical trend evidence to suggest a theme, challenge, reward, and season for a merchant to approve. [Live app](https://reminiscence-engine.vercel.app/) · [Product requirements](docs/PRD.md) · [Product concept](docs/concept.md)
+Reminiscence Engine uses Next.js on Vercel and PostgreSQL on Supabase. The public catalogue and monthly Wikimedia snapshot power trend discovery. Merchants can launch an editable template or AI-assisted draft and track their results in a browser-local workspace. [Live app](https://reminiscence-engine.vercel.app/) · [Product requirements](docs/PRD.md) · [Product concept](docs/concept.md)
 
 ## Vercel and GitHub
 
@@ -44,6 +44,12 @@ The catalogue uses Supabase. The health page sends a server-side `GET /v1/models
 The browser submits the selected trend and business brief from `/campaign` to `POST /api/campaign`. Next.js forwards the request to the Supabase `generate-campaign` Edge Function. The function authenticates the app server, looks up the trend in the catalogue, and requests a structured draft from the OpenAI Responses API. Given a reward budget and unit cost, it computes the whole-number redemption cap using integer cents. The demo returns the draft to the browser for review. [Campaign page](app/campaign/page.tsx) · [API route](app/api/campaign/route.ts) · [Edge Function](supabase/functions/generate-campaign/index.ts)
 
 A service-role-only PostgreSQL function permits up to 30 generation attempts per hour across the demo. It updates a single row in `campaign_private.generation_limit`. Campaign briefs and drafts are passed through the request and response. [Edge Function secrets](https://supabase.com/docs/guides/functions/secrets) · [Vercel environment variables](https://vercel.com/docs/environment-variables)
+
+## Merchant season reports
+
+The overview ranks comparable windows from the bundled Wikimedia series. Selecting a row connects its historical evidence to the campaign form. Both catalogue templates and AI drafts pass through the same editable approval step.
+
+The browser stores each approved plan, business brief, reward economics, baseline and dated trading totals in IndexedDB. Updating a date runs in one read/write transaction and replaces that date's totals. `/seasons` calculates results from recorded dates. Unlogged days are excluded. Estimated incremental contribution applies the merchant's gross margin to the sales difference and deducts reward and other campaign costs. The next-season suggestion uses observed visit and contribution differences. [Season model](lib/seasons.ts) · [Reports](app/seasons/season-reports.tsx)
 
 ## Proposed schema for campaign generation
 

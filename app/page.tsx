@@ -29,8 +29,9 @@ export default function Home() {
             <span>Reminiscence<span className="wordmark-second"> Engine</span></span>
           </a>
           <nav aria-label="Main navigation">
-            <a href="#timeline">Timeline</a>
-            <a href="#analytics">Analytics</a>
+            <a href="#overview">Overview</a>
+            <a href="#timeline">Archive</a>
+            <PageLink href="/seasons">Season reports</PageLink>
           </nav>
           <PageLink href="/campaign" className="topbar-action">Draft a campaign <span aria-hidden="true">↗</span></PageLink>
         </div>

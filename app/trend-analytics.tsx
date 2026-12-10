@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReportWindow } from "./interest-overview";
 import { PageLink } from "./page-transition";
 import { useState } from "react";
 import { interestFor, interestSummary, monthLabel, monthOffset } from "../lib/interest";
@@ -11,8 +12,8 @@ const number = new Intl.NumberFormat("en-SG");
 const percent = new Intl.NumberFormat("en-SG", { style: "percent", maximumFractionDigits: 1, signDisplay: "exceptZero" });
 const ranges = [{ label: "All time", months: 0 }, { label: "5 years", months: 60 }, { label: "12 months", months: 12 }];
 
-function AnalyticsReport({ trend, history, trends }: { trend: CatalogueTrend; history: History; trends: CatalogueTrend[] }) {
-  const [range, setRange] = useState(0);
+function AnalyticsReport({ trend, history, trends, period }: { period?: ReportWindow; trend: CatalogueTrend; history: History; trends: CatalogueTrend[] }) {
+  const [range, setRange] = useState(period ? -1 : 0);
   const [comparison, setComparison] = useState("");
   const [cursor, setCursor] = useState("");
   const candidates = trends.filter(item => item.slug !== trend.slug && interestFor(item.slug));
@@ -21,14 +22,15 @@ function AnalyticsReport({ trend, history, trends }: { trend: CatalogueTrend; hi
   const summary = interestSummary(history);
   const sources = [{ name: trend.name, history }, ...(other && second ? [{ name: other.name, history: second }] : [])];
   const observed = sources.flatMap(item => Object.keys(item.history.months)).sort();
-  const end = observed[observed.length - 1];
-  const start = range ? [observed[0], monthOffset(end, 1 - range)].sort()[1] : observed[0];
+  const reportWindow = range === -1 ? period : undefined;
+  const end = reportWindow?.end ?? observed[observed.length - 1];
+  const start = reportWindow ? monthOffset(end, 1 - reportWindow.length) : range ? [observed[0], monthOffset(end, 1 - range)].sort()[1] : observed[0];
   const months: string[] = [];
   for (let date = start; date <= end; date = monthOffset(date, 1)) months.push(date);
   const ceiling = Math.max(1, ...sources.flatMap(item => months.map(month => item.history.months[month] ?? 0)));
   const active = months.includes(cursor) ? cursor : end;
   const spacing = Math.max(1, months.length - 1);
-  const x = (i: number) => 2 + i / spacing * 596;
+  const x = (i: number) => months.length === 1 ? 300 : 2 + i / spacing * 596;
   const y = (views: number) => 144 - views / ceiling * 138;
 
   function line(series: History) {
@@ -67,7 +69,7 @@ function AnalyticsReport({ trend, history, trends }: { trend: CatalogueTrend; hi
             </div>
           </figcaption>
           <div className="ga-ranges" role="group" aria-label="Chart date range">
-            {ranges.map(item => <button key={item.label} type="button" aria-pressed={range === item.months} onClick={() => { setRange(item.months); setCursor(""); }}>{item.label}</button>)}
+            {(period ? [{ label: "Report window", months: -1 }, ...ranges] : ranges).map(item => <button key={item.label} type="button" aria-pressed={range === item.months} onClick={() => { setRange(item.months); setCursor(""); }}>{item.label}</button>)}
           </div>
           <div className="ga-graph">
             <div className="ga-axis"><span>{number.format(ceiling)}</span><span>0</span></div>
@@ -78,6 +80,7 @@ function AnalyticsReport({ trend, history, trends }: { trend: CatalogueTrend; hi
             }}>
               {[6, 75, 144].map(tick => <line key={tick} x1="0" x2="600" y1={tick} y2={tick} className="ga-gridline" />)}
               {sources.map(item => <path key={item.name} d={line(item.history)} />)}
+              {months.length === 1 && sources.map((item,i) => item.history.months[end] !== undefined && <circle key={item.name} cx={x(0)} cy={y(item.history.months[end])} r={3} fill={i ? "#ffca83" : "white"} />)}
               <line x1={x(months.indexOf(active))} x2={x(months.indexOf(active))} y1="5" y2="145" className="ga-cursor" />
             </svg>
           </div>
@@ -99,14 +102,14 @@ function AnalyticsReport({ trend, history, trends }: { trend: CatalogueTrend; hi
   );
 }
 
-export function TrendAnalytics({ selected, trends }: { selected?: CatalogueTrend; trends: CatalogueTrend[] }) {
+export function TrendAnalytics({ selected, trends, period }: { period?: ReportWindow; selected?: CatalogueTrend; trends: CatalogueTrend[] }) {
   const example = selected && trendExamples.get(selected.slug);
   const history = selected && interestFor(selected.slug);
   return (
     <section id="analytics" className="growth-analytics" aria-labelledby="analytics-heading">
       <div className="archive-shell" id="trend-analytics">
         {history && selected ? (
-          <AnalyticsReport key={selected.slug} trend={selected} history={history} trends={trends} />
+          <AnalyticsReport key={[selected.slug, period?.end, period?.length].join("/")} period={period} trend={selected} history={history} trends={trends} />
         ) : (
           <div className="ga-fallback">
             <h2 id="analytics-heading">Trend analytics</h2>
@@ -121,7 +124,7 @@ export function TrendAnalytics({ selected, trends }: { selected?: CatalogueTrend
               <p>{selected.description}</p>
               {example && <details><summary>Challenge and reward</summary><dl><dt>Challenge</dt><dd>{example.format}</dd><dt>Reward</dt><dd>{example.reward}</dd></dl></details>}
             </div>
-            <PageLink href={"/campaign?trend=" + encodeURIComponent(selected.slug)}>Draft a campaign <span aria-hidden="true">↗</span></PageLink>
+            <PageLink href={"/campaign?trend=" + encodeURIComponent(selected.slug) + (period ? "&through=" + period.end + "&months=" + period.length : "")}>Draft a campaign <span aria-hidden="true">↗</span></PageLink>
           </aside>
         )}
       </div>

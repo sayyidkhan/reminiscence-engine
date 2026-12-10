@@ -1,6 +1,7 @@
 import { PageLink } from "../page-transition";
 import type { Metadata } from "next";
 import { readTrends } from "../../lib/trends";
+import { exampleTrends } from "../../lib/trend-examples";
 import { CampaignForm } from "./campaign-form";
 import styles from "./campaign.module.css";
 
@@ -11,10 +12,11 @@ export const metadata: Metadata = {
 };
 
 export default async function CampaignPage({ searchParams }: {
-  searchParams: Promise<{ trend?: string | string[] }>;
+  searchParams: Promise<{ trend?: string | string[]; repeat?: string; through?: string; months?: string }>;
 }) {
-  const [{ trend }, catalogue] = await Promise.all([searchParams, readTrends()]);
+  const [{ trend, repeat, through, months }, catalogue] = await Promise.all([searchParams, readTrends()]);
 
+  const trends = catalogue.status === "connected" ? catalogue.trends : exampleTrends;
   return (
     <main className={styles.page}>
       <header>
@@ -25,11 +27,11 @@ export default async function CampaignPage({ searchParams }: {
         <h1>Draft a campaign</h1>
         <p className="intro">Pick a throwback trend and tell us what you want the campaign to achieve.</p>
       </header>
-      {catalogue.status === "connected" && catalogue.trends.length > 0 ? (
-        <CampaignForm trends={catalogue.trends} selectedTrend={typeof trend === "string" ? trend : undefined} />
+      {trends.length > 0 ? (
+        <CampaignForm key={repeat ?? "new"} trends={trends} repeatId={repeat} through={typeof through === "string" ? through : undefined} months={Number(months)} canGenerate={catalogue.status === "connected" && !!process.env.CAMPAIGN_FUNCTION_TOKEN} selectedTrend={typeof trend === "string" ? trend : undefined} />
       ) : (
         <p className="notice">
-          {catalogue.status === "connected" ? "Add a trend to the catalogue to get started." : "Could not load the trend catalogue. Try again shortly."}
+          Add a trend to the catalogue to get started.
         </p>
       )}
     </main>

@@ -1,15 +1,18 @@
 # Reminiscence Engine
 
-Reminiscence Engine helps merchants turn a familiar internet trend into an in-store campaign. Browse a VHS-style archive, see when a trend drew attention, then draft a customer challenge with a reward your business can afford.
+Reminiscence Engine helps merchants choose a nostalgic trend, launch an in-store challenge, and measure how the season traded against a baseline.
 
 [Explore the live app](https://reminiscence-engine.vercel.app/) · [Singapore Builder Day entry](https://supabase.com/builderday/city/singapore/p/reminiscence-engine)
 
-## Try a campaign
+## Try a season
 
-1. Pick **Bottle Flip Challenge** from the archive. Compare its monthly Wikipedia pageviews with **Mannequin Challenge** or **Fidget Spinners** to see when each peaked.
-2. Select **Draft a campaign**. The form carries over your trend. For example, a café owner might enter “Bring students into our Tiong Bahru café on quiet weekday afternoons during the school holidays.”
-3. Enter a reward budget of **S$120** and a cost of **S$3** per reward. The app calculates a cap of **40 redemptions**. You can also leave both amounts blank.
-4. Select **Generate draft** to review the theme, challenge, reward, schedule, promotion, and success metric. Drafts stay on the page for review. Reloading clears them.
+1. In **Nostalgia overview**, select a reporting window and rank trends by pageviews or year-over-year change. Select **Bottle Flip Challenge** to inspect its monthly history and source.
+2. Select **Draft a campaign**. Enter your business, audience and objective. A café might aim to bring students in during quiet weekday afternoons. A reward budget of **S$120** at **S$3** per reward covers **40 redemptions**.
+3. Choose **Use campaign template** or, with the backend configured, **Generate AI draft**. Edit the challenge, reward, rules and promotional copy. Set the season dates, usual daily visits and sales, and gross margin before campaign costs.
+4. **Approve and launch season** saves the approved plan and opens its report. The merchant runs the promotion in-store. The approved copy remains available in the report.
+5. Record each trading day's visits, participants, redemptions, sales and other campaign costs. Correct an entry by selecting the same date. The report compares logged days with the daily baseline and suggests what to test next.
+
+Approved seasons and daily entries live in IndexedDB in the current browser profile. Clearing site data removes them. The template workflow works without credentials. AI drafts use the server-side generation service.
 
 ## Run locally
 
@@ -53,8 +56,8 @@ Open the [local health page](http://localhost:3000/health) to check catalogue ac
 
 ## How it works
 
-- **Catalogue.** Next.js reads the three seeded trends from Supabase Postgres using a publishable key and a read-only row-level security policy. If the catalogue is unavailable, the home page shows the bundled examples. The campaign form requires a connected catalogue.
-- **Interest history.** The charts use worldwide monthly user pageviews for each trend’s English Wikipedia article. The year-over-year figure compares the latest month with the same month a year earlier. Gaps indicate missing observations. Each chart links to its Wikimedia source.
+- **Catalogue.** Next.js reads the three seeded trends from Supabase Postgres using a publishable key and a read-only row-level security policy. If the catalogue is unavailable, the home page shows the bundled examples. The template workflow also supports the bundled catalogue.
+- **Interest history.** The charts use worldwide monthly user pageviews for each trend’s English Wikipedia article. The overview compares complete 1-, 3-, 6- or 12-month windows with the same months a year earlier. Volume totals include complete current windows. Growth requires comparable observations and a positive prior total. Gaps indicate missing observations. Each chart links to its Wikimedia source.
 - **Campaign drafts.** The browser sends the brief to `POST /api/campaign`. Next.js calls the Supabase Edge Function, which looks up the trend and sends its catalogue description, the brief, and the calculated reward cap to the OpenAI Responses API. Postgres limits the demo to **30 generation attempts per clock hour** across all visitors.
 
 ## Development and deployment

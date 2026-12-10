@@ -75,7 +75,7 @@ export function VhsTimeline({ trends, selectedSlug, onSelect, source, search, on
   return (
     <section className="vhs-timeline" id="timeline" aria-labelledby="archive-title">
       <div className="vhs-intro archive-shell">
-        <h1 id="archive-title">The nostalgia archive<span>.</span></h1>
+        <h2 id="archive-title">The nostalgia archive<span>.</span></h2>
         <label className="vhs-search">
           <span>Search the archive</span>
           <input type="search" placeholder="Trend or year" value={search} onChange={event => onSearch(event.target.value)} />

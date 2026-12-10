@@ -77,3 +77,8 @@
   margin: 0;
   line-height: 1.55;
 }
+
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.actions button + button { background: #fffdf8; color: #365848; }
+.draft .form { border: 0; padding: 0; }
+.form h3 { margin: 1rem 0 0; }
