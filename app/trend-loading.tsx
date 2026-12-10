@@ -1,30 +1,25 @@
 import type { CSSProperties } from "react";
+import "./trend-loading.css";
 
-const petals = Array.from({ length: 84 }, (_, index) => {
-  const column = (index * 43 % 101) / 100;
-  const side = Math.abs(column - 0.5) * 2;
-  const depth = (index * 71 % 97) / 96;
-
-  return {
-    "--petal-x": `${column * 100}%`,
-    "--petal-y": `${5 + depth * (11 + 66 * side ** 2)}%`,
-    "--petal-size": `${2 + index % 5}px`,
-    "--petal-delay": `${-index % 11}s`,
-    "--petal-duration": `${4 + index % 7}s`,
-    "--petal-color": ["#f4a3d9", "#a984ff", "#ffc6a6"][index % 3],
-  } as CSSProperties;
-});
+const petals = Array.from({ length: 18 }, (_, index) => ({
+  left: `${(index * 31 + 3) % 100}%`,
+  top: `${(index * 43) % 91}%`,
+  "--size": `${3 + (index % 5)}px`,
+  "--drift": `${(index % 2 ? 1 : -1) * (12 + index * 2)}px`,
+  animationDelay: `-${(index * 1.73).toFixed(2)}s`,
+  animationDuration: `${8 + index % 6}s`,
+}) as CSSProperties);
 
 export function TrendLoading() {
   return (
-    <div className="trend-loading" role="status" aria-live="polite">
-      <div className="trend-loading-canopy" aria-hidden="true">
+    <div className="canopy-loading" role="status">
+      <div className="canopy-loading-scene" aria-hidden="true" />
+      <div className="canopy-loading-petals" aria-hidden="true">
         {petals.map((style, index) => <i key={index} style={style} />)}
       </div>
-      <div className="trend-loading-copy">
-        <span className="trend-loading-light" aria-hidden="true" />
+      <div className="canopy-loading-caption">
         <p>Opening the archive</p>
-        <span>Loading trends…</span>
+        <span className="canopy-loading-track" aria-hidden="true" />
       </div>
     </div>
   );

@@ -27,7 +27,6 @@ export const exampleTrends: CatalogueTrend[] = [
 ];
 
 type TrendExample = {
-  scores: readonly number[];
   campaign: string;
   format: string;
   reward: string;
@@ -35,11 +34,9 @@ type TrendExample = {
   tapeTitle: string;
 };
 
-export const exampleYears = [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026] as const;
 
 export const trendExamples = new Map<string, TrendExample>([
   ["bottle-flip-challenge", {
-    scores: [4, 96, 41, 24, 12, 15, 10, 17, 22, 34, 51, 68],
     campaign: "Flip It Like It’s 2016",
     format: "Run a tabletop bottle-flip challenge during quieter weekday evenings.",
     reward: "Offer a free meal to eligible winners within a preset campaign budget.",
@@ -47,7 +44,6 @@ export const trendExamples = new Map<string, TrendExample>([
     tapeTitle: "BOTTLE FLIP",
   }],
   ["mannequin-challenge", {
-    scores: [3, 98, 40, 18, 14, 9, 15, 12, 19, 29, 41, 57],
     campaign: "Freeze Frame Friday",
     format: "Invite groups to stage a freeze-frame scene and record a short clip.",
     reward: "Offer a shareable side dish to eligible participating groups.",
@@ -55,7 +51,6 @@ export const trendExamples = new Map<string, TrendExample>([
     tapeTitle: "FREEZE FRAME",
   }],
   ["fidget-spinners", {
-    scores: [3, 8, 99, 39, 23, 18, 13, 20, 18, 33, 46, 63],
     campaign: "The Spin-Off",
     format: "Host a timed spinner challenge with a weekly in-store leaderboard.",
     reward: "Offer an eligible weekly winner a store voucher within a preset budget.",
