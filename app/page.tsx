@@ -1,3 +1,4 @@
+import { PageLink } from "./page-transition";
 import Image from "next/image";
 import { readTrends } from "../lib/trends";
 import { exampleTrends } from "../lib/trend-examples";
@@ -31,7 +32,7 @@ export default function Home() {
             <a href="#timeline">Timeline</a>
             <a href="#analytics">Analytics</a>
           </nav>
-          <a href="/campaign" className="topbar-action">Draft a campaign <span aria-hidden="true">↗</span></a>
+          <PageLink href="/campaign" className="topbar-action">Draft a campaign <span aria-hidden="true">↗</span></PageLink>
         </div>
       </header>
 

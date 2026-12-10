@@ -1,3 +1,4 @@
+import { PageLink } from "../page-transition";
 import type { Metadata } from "next";
 import { readTrends } from "../../lib/trends";
 import { CampaignForm } from "./campaign-form";
@@ -17,10 +18,10 @@ export default async function CampaignPage({ searchParams }: {
   return (
     <main className={styles.page}>
       <header>
-        <a className={`brand ${styles.brandLink}`} href="/">
+        <PageLink className={`brand ${styles.brandLink}`} href="/">
           <img src="/cassette-ghost.svg" alt="" width="28" height="28" />
           Reminiscence Engine
-        </a>
+        </PageLink>
         <h1>Draft a campaign</h1>
         <p className="intro">Pick a throwback trend and tell us what you want the campaign to achieve.</p>
       </header>

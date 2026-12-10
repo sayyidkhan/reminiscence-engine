@@ -96,19 +96,33 @@
   .canopy-loading-petals i { opacity: .4; }
 }
 
-/* The timer starts at render, including before hydration on a direct visit. */
-.page-entry { --minimum-page-load: 1.5s; }
-.page-entry-content { animation: page-content-ready var(--minimum-page-load) step-end both; }
-.page-entry-screen { animation: page-screen-finished var(--minimum-page-load) step-end both; }
-
-@keyframes page-content-ready {
-  from { visibility: hidden; }
-  to { visibility: visible; }
+/* One canopy stays mounted across route changes so it can dissolve in both directions. */
+.page-entry-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 420ms ease-out, visibility 0s 420ms;
 }
-@keyframes page-screen-finished {
-  from { visibility: visible; }
-  to { visibility: hidden; }
+.page-entry-content { visibility: visible; }
+.page-entry:is([data-covered="true"], :has([data-page-pending])) > .page-entry-screen {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 220ms ease-in-out, visibility 0s;
 }
-
-/* Continue the same visual after the minimum if the route is still pending. */
-.page-entry:has([data-page-pending]) > .page-entry-screen { visibility: visible !important; }
+.page-entry:is([data-covered="true"], :has([data-page-pending])) > .page-entry-content {
+  visibility: hidden;
+  transition: visibility 0s 240ms;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.archive-page) { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-entry > .page-entry-screen, .page-entry > .page-entry-content {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+}

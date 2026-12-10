@@ -1,3 +1,4 @@
+import { PageLink } from "../page-transition";
 import type { Metadata } from "next";
 import { checkConnections } from "../../lib/health";
 import CheckHistory from "./check-history";
@@ -51,9 +52,9 @@ export default async function HealthPage() {
             <img src="/cassette-ghost.svg" alt="" width="32" height="32" />
             <span>Reminiscence Engine</span>
           </div>
-          <a className={styles.back} href="/">
+          <PageLink className={styles.back} href="/">
             Back to app <span aria-hidden="true">↗</span>
-          </a>
+          </PageLink>
         </nav>
       </header>
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { PageLink } from "./page-transition";
 import { useState } from "react";
 import { interestFor, interestSummary, monthLabel, monthOffset } from "../lib/interest";
 import { trendExamples, type CatalogueTrend } from "../lib/trend-examples";
@@ -120,7 +121,7 @@ export function TrendAnalytics({ selected, trends }: { selected?: CatalogueTrend
               <p>{selected.description}</p>
               {example && <details><summary>Challenge and reward</summary><dl><dt>Challenge</dt><dd>{example.format}</dd><dt>Reward</dt><dd>{example.reward}</dd></dl></details>}
             </div>
-            <a href={"/campaign?trend=" + encodeURIComponent(selected.slug)}>Draft a campaign <span aria-hidden="true">↗</span></a>
+            <PageLink href={"/campaign?trend=" + encodeURIComponent(selected.slug)}>Draft a campaign <span aria-hidden="true">↗</span></PageLink>
           </aside>
         )}
       </div>
