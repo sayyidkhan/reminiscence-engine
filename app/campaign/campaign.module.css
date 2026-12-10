@@ -1,4 +1,6 @@
 .brandLink { display: inline-flex; align-items: center; gap: .5rem; }
+.navigation { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
+.backLink { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; color: #365848; font-weight: 650; text-underline-offset: .2em; }
 
 .page {
   max-width: 48rem;

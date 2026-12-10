@@ -18,10 +18,13 @@ export default async function CampaignPage({ searchParams }: {
   return (
     <main className={styles.page}>
       <header>
-        <PageLink className={`brand ${styles.brandLink}`} href="/">
-          <img src="/cassette-ghost.svg" alt="" width="28" height="28" />
-          Reminiscence Engine
-        </PageLink>
+        <nav className={styles.navigation} aria-label="Campaign navigation">
+          <PageLink className={`brand ${styles.brandLink}`} href="/">
+            <img src="/cassette-ghost.svg" alt="" width="28" height="28" />
+            Reminiscence Engine
+          </PageLink>
+          <a className={styles.backLink} href="/#timeline"><span aria-hidden="true">←</span> Back to archive</a>
+        </nav>
         <h1>Draft a campaign</h1>
         <p className="intro">Pick a throwback trend and tell us what you want the campaign to achieve.</p>
       </header>
