@@ -18,7 +18,7 @@ The local start applies the migration to a fresh database. If you already have t
 
 ## Connection health
 
-Open [`/health`](http://localhost:3000/health) to check OpenAI API access and read access to the Supabase catalogue. Use **Check again** to run both checks again. Set `OPENAI_API_KEY` in your local server environment or Vercel project settings to enable the OpenAI check. It lists models without running inference.
+Open [`/health`](http://localhost:3000/health) to check OpenAI API access and read access to the Supabase catalogue. Use **Refresh checks** to run both checks again. Each service shows up to 18 results from the current browser tab. Set `OPENAI_API_KEY` in your local server environment or Vercel project settings to enable the OpenAI check. It lists models without running inference.
 
 ## Vercel preview
 
