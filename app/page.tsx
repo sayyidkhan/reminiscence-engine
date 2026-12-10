@@ -1,7 +1,8 @@
+import Image from "next/image";
 import { Suspense } from "react";
 import { readTrends } from "../lib/trends";
 import { exampleTrends } from "../lib/trend-examples";
-import { ArchiveExplorer, TapeCover } from "./archive-explorer";
+import { ArchiveExplorer } from "./archive-explorer";
 import { TrendLoading } from "./trend-loading";
 import "./archive.css";
 
@@ -25,7 +26,7 @@ export default function Home() {
       <header className="archive-topbar">
         <div className="archive-shell topbar-inner">
           <a className="wordmark" href="#top">
-            <span className="wordmark-icon" aria-hidden="true"><i /><i /><i /></span>
+            <img src="/cassette-ghost.svg" alt="" width="32" height="32" />
             <span>Reminiscence<span className="wordmark-second"> Engine</span></span>
           </a>
           <nav aria-label="Main navigation">
@@ -46,15 +47,15 @@ export default function Home() {
             <a className="archive-primary" href="#timeline">Explore the timeline <span aria-hidden="true">↘</span></a>
           </div>
 
-          <div className="hero-art" aria-hidden="true">
-            <div className="hero-grid" />
-            <div className="hero-orbit" />
-            <div className="hero-tapes">
-              {[exampleTrends[1], exampleTrends[0], exampleTrends[2]].map((trend) => (
-                <TapeCover key={trend.slug} trend={trend} />
-              ))}
-            </div>
-            <span className="hero-art-caption">THE THROWBACK COLLECTION</span>
+          <div className="hero-art">
+            <Image
+              src="/cassette-ghost.webp"
+              alt="A chrome cassette ghost with lime-green eyes"
+              width={728}
+              height={891}
+              sizes="(max-width: 660px) 60vw, (max-width: 1200px) 33vw, 400px"
+              preload
+            />
           </div>
         </section>
 

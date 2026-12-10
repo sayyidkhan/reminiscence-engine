@@ -36,11 +36,6 @@
 .wordmark, .topbar-inner nav, .topbar-action { display: flex; align-items: center; }
 .wordmark { gap: .65rem; font-size: 1.08rem; font-weight: 750; letter-spacing: -.05em; text-decoration: none; }
 .wordmark-second { color: var(--blue); }
-.wordmark-icon { display: grid; align-content: center; justify-items: start; gap: 2px; width: 29px; height: 29px; padding-left: 7px; background: var(--blue); }
-.wordmark-icon i { width: 15px; height: 2px; background: var(--paper); }
-.wordmark-icon i:nth-child(2) { width: 11px; }
-.wordmark-icon i:nth-child(3) { width: 7px; }
-
 .topbar-inner nav { gap: clamp(1rem, 4vw, 3rem); font-size: .84rem; font-weight: 650; }
 .topbar-inner nav a { text-decoration: none; }
 .topbar-inner nav a:hover, .archive-footer a:hover { text-decoration: underline; }
@@ -77,30 +72,20 @@
 .archive-primary span { font-size: 1.12rem; line-height: 1; }
 
 .hero-art {
-  position: relative;
-  isolation: isolate;
   display: grid;
   place-items: center;
   min-width: 0;
-  min-height: 22rem;
   aspect-ratio: 1.21;
-  overflow: hidden;
-  background: #e8e8da radial-gradient(ellipse at 50% 55%, #f6f2e7 20%, #e8e8db 82%);
-  border: 1px solid #d5d7c7;
+  background: #000;
 }
 
-.hero-grid {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  background-image: linear-gradient(#44544c18 1px, transparent 1px), linear-gradient(90deg, #44544c18 1px, transparent 1px);
-  background-size: 26px 26px;
+.hero-art img {
+  display: block;
+  height: 94%;
+  width: 90%;
+  object-fit: contain;
+  min-height: 0;
 }
-
-.hero-orbit { position: absolute; z-index: -1; width: 76%; height: 55%; top: 18%; border: 1px solid #8c998b; border-radius: 50%; transform: rotate(-26deg); }
-.hero-orbit::after { content: ""; position: absolute; right: 2%; top: 28%; width: 7px; height: 7px; background: var(--blue); border-radius: 50%; }
-.hero-art-caption { position: absolute; bottom: 1rem; right: 1rem; font: 650 .62rem/1 var(--mono); letter-spacing: .11em; color: #4d5e51; }
-.hero-tapes { display: flex; align-items: center; justify-content: center; width: 100%; transform: translateY(-1%); }
 
 .tape {
   --tape-color: #a42b24;
@@ -131,11 +116,6 @@
 .tape[data-art="generic"] .tape-photo { background: repeating-radial-gradient(ellipse at 48% 44%, #a8ad5d 0 1px, transparent 2px 8px), var(--tape-dark); }
 .tape-title { padding-block: 8% 5%; font: 900 12cqw/.86 var(--display); letter-spacing: -.075em; overflow-wrap: anywhere; }
 .tape-footer { padding-top: 6%; border-top: 1px solid currentColor; }
-.hero-tapes .tape { width: 28%; flex: none; }
-.hero-tapes .tape:first-child { transform: translate(11%, 7%) rotate(-13deg); }
-.hero-tapes .tape:nth-child(2) { z-index: 1; width: 31%; transform: translateY(-3%) rotate(-4deg); }
-.hero-tapes .tape:last-child { transform: translate(-8%, 8%) rotate(12deg); }
-
 .archive-timeline { background: var(--blue); color: var(--paper); padding-block: 3.8rem 3.15rem; }
 .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: 2.1rem; }
 .section-heading h2 { font-size: clamp(2.7rem, 5.6vw, 5.45rem); letter-spacing: -.063em; line-height: .94; }
@@ -250,7 +230,7 @@
   .topbar-inner nav { gap: .85rem; font-size: .77rem; }
   .topbar-inner .topbar-action { display: none; }
   .wordmark { font-size: .96rem; gap: .42rem; }
-  .wordmark-icon { width: 23px; height: 23px; padding-left: 4px; }
+  .wordmark img { width: 26px; height: 26px; }
   .archive-hero { grid-template-columns: 1fr; padding-block: 3rem 2rem; gap: 2rem; }
   .hero-copy h1 { font-size: clamp(3.65rem, 13vw, 6rem); }
   .hero-description { margin: 1.2rem 0; }
@@ -264,4 +244,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .archive-page *, .archive-page *::before, .archive-page *::after { animation: none !important; transition: none !important; }
+}
+
+@media (max-width: 440px) {
+  .topbar-inner { flex-wrap: wrap; gap: .55rem; padding-block: .7rem; }
+  .topbar-inner nav { width: 100%; justify-content: space-between; }
 }

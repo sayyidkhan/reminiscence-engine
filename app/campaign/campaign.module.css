@@ -1,3 +1,5 @@
+.brandLink { display: inline-flex; align-items: center; gap: .5rem; }
+
 .page {
   max-width: 48rem;
 }

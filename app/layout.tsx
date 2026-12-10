@@ -4,6 +4,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Reminiscence Engine",
+  icons: { icon: { url: "/cassette-ghost.svg", type: "image/svg+xml", sizes: "any" } },
   description: "Explore nostalgic themes for seasonal campaigns.",
 };
 

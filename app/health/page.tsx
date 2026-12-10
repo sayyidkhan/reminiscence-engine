@@ -48,7 +48,7 @@ export default async function HealthPage() {
       <header className={styles.topbar}>
         <nav className={styles.shell} aria-label="Status navigation">
           <div className={styles.brand}>
-            <span className={styles.mark} aria-hidden="true">R</span>
+            <img src="/cassette-ghost.svg" alt="" width="32" height="32" />
             <span>Reminiscence Engine</span>
           </div>
           <a className={styles.back} href="/">
