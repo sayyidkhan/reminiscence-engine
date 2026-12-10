@@ -1,0 +1,64 @@
+:root {
+  color-scheme: light;
+  background: #f6f2e9;
+  color: #242924;
+  font-family: system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  width: min(66rem, calc(100% - 3rem));
+  margin: 0 auto;
+  padding: clamp(3rem, 9vw, 7rem) 0;
+}
+
+header {
+  margin-bottom: 2.5rem;
+}
+
+.brand, .year, .status {
+  color: #365848;
+  font-weight: 650;
+}
+
+h1 {
+  margin: 0.25rem 0;
+  font: 500 clamp(2.75rem, 8vw, 6rem) / 1.05 Georgia, serif;
+  letter-spacing: -0.045em;
+}
+
+.intro, .sample, .trends li > p:last-child {
+  color: #4f584f;
+  line-height: 1.55;
+}
+
+.notice, .trends li {
+  border: 1px solid #d6dacf;
+  border-radius: 0.75rem;
+  background: #fffdf8;
+  padding: 1.25rem;
+}
+
+.trends {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.trends h2 {
+  font: 500 1.6rem / 1.15 Georgia, serif;
+  margin: 0.5rem 0;
+}
+
+.trends p {
+  margin: 0;
+}

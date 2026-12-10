@@ -1,0 +1,25 @@
+# Reminiscence Engine
+
+A Next.js app on Vercel backed by Supabase. The hackathon scaffold displays a public, read-only catalogue of three illustrative trends. It requires no merchant sign-in.
+
+## Run locally
+
+Use Node.js 24 and a Supabase project. To run Supabase locally, start Docker and use the Supabase CLI in this repo.
+
+```sh
+npm ci
+supabase start
+cp .env.example .env.local
+```
+
+Set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in `.env.local` using the API URL and publishable key shown by `supabase status`. If an older local CLI only prints an `anon` key, use that value. Then run `npm run dev` and open `http://localhost:3000`. A working connection shows **Connected to Supabase** and three demo themes.
+
+The local start applies the migration to a fresh database. If you already have this local stack running and started it before the migration existed, apply the pending migration with `supabase migration up --local`.
+
+## Vercel preview
+
+1. Link the repo to the intended hosted Supabase project with `supabase link --project-ref <project-ref>`. Review the pending migration with `supabase db push --dry-run`, then apply it with `supabase db push`.
+2. Import the GitHub repo in Vercel with the **Next.js** preset and the repository root as the root directory. Set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` for Preview using the hosted Supabase project values. For production, configure the variables in the Production environment too.
+3. Open the Vercel preview and confirm the same three catalogue entries appear. Check the deployment logs if the page reports a database error.
+
+The app uses only the publishable key. The database grants visitors SELECT through Row Level Security, and the migration inserts the demo entries with database-owner access.

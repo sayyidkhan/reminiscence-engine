@@ -46,7 +46,7 @@ Identify what people are rediscovering, understand why it matters and translate 
 
 | Layer | Technology |
 | --- | --- |
-| Frontend | ChatGPT Sites |
+| Frontend | Next.js on Vercel |
 | Database | Supabase PostgreSQL |
 | Backend | Supabase Edge Functions |
 | Intelligence | OpenAI API |
