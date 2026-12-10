@@ -4,7 +4,7 @@ Reminiscence Engine uses Next.js on Vercel and PostgreSQL on Supabase. The live 
 
 ## Vercel and GitHub
 
-- Vercel builds the Next.js App Router app from the repository root using the Node.js 24 runtime. The project is linked to the GitHub repository. The deployed scaffold came from `codex/supabase-vercel-scaffold`. Vercel assigned the first deployment to Production and gave it the stable URL above. [Vercel project](https://vercel.com/sayyidkhans-projects/reminiscence-engine) · [GitHub branch](https://github.com/sayyidkhan/reminiscence-engine/tree/codex/supabase-vercel-scaffold)
+- Vercel builds the Next.js App Router app from the repository root using the Node.js 24 runtime. The project is linked to GitHub, where development takes place on `main`. [Vercel project](https://vercel.com/sayyidkhans-projects/reminiscence-engine) · [GitHub main branch](https://github.com/sayyidkhan/reminiscence-engine/tree/main)
 - The app renders `/` dynamically on the server. The catalogue request uses the Supabase Data API through `@supabase/supabase-js`, with caching disabled. It selects four fields, sorts by era year and slug, and returns up to 30 entries. [Catalogue page](app/page.tsx) · [Catalogue query](lib/trends.ts)
 - The dynamic `/health` page checks Supabase and OpenAI in parallel and displays status and latency. [Production health page](https://reminiscence-engine.vercel.app/health) · [Health page source](app/health/page.tsx) · [Connection checks](lib/health.ts)
 
